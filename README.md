@@ -32,7 +32,7 @@ See [Structural](https://john.mariquit.com/#tools) for a map of these tools and 
 
 ## Getting Started
 
-The installer requires Bash, GNU coreutils, and `flock`. For the interactive menu, install Python 3.9 or later with `curses`, then run from the repository root:
+The installer requires Node.js 24 or later. From the repository root, run:
 
 ```sh
 ./install.sh

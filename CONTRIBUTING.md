@@ -29,7 +29,7 @@ Follow the existing header format in new first-party source files. In TypeScript
 // SPDX-License-Identifier: Apache-2.0
 ```
 
-Use `#` comments in Bash and Python, keeping the shebang first if present. Preserve existing notices and add your own copyright line where appropriate. Mark modified files as required by Apache-2.0 §4.
+Use `#` comments in shell scripts, keeping the shebang first if present. Preserve existing notices and add your own copyright line where appropriate. Mark modified files as required by Apache-2.0 §4.
 
 Do not contribute material you lack the right to submit. If you adapt compatible third-party material, identify the source and license in the pull request and retain any required attribution in [NOTICE](NOTICE). See [TRADEMARK.md](TRADEMARK.md) for naming guidance when redistributing Truss or a fork.
 
@@ -38,19 +38,19 @@ Do not contribute material you lack the right to submit. If you adapt compatible
 - [Model Discovery](plugins/openai-compatible-discovery/) adds models from OpenAI-compatible gateways. Its integration test uses a mock gateway and a separate OpenCode server.
 - [Compaction Audit](plugins/compaction-audit/) compares tracked text before and after context compaction. Its unit tests cover receipt logic; use the plugin guide to exercise the terminal commands.
 - [Context Diff](plugins/context-diff/) compares observed agent requests. [Usage Breakdown](plugins/usage-breakdown/) attributes recorded usage by turn and model.
-- [`install.sh`](install.sh) installs and upgrades selected plugins. Keep the [installation guide](README.md#getting-started) aligned with changes to installation, backups, or rollback.
+- [`install.sh`](install.sh) runs [`install.ts`](install.ts) to install and upgrade selected plugins. Keep the [installation guide](README.md#getting-started) aligned with changes to installation, backups, or rollback.
 
 See [WORKFLOW.md](WORKFLOW.md) for source layout, verification, and installer recovery.
 
 ## Local Setup and Checks
 
-Use Bun, OpenCode V2, Node.js 24 or later with npm, Bash, GNU coreutils, and `flock`. From the repository root, run:
+Use Bun, OpenCode V2, and Node.js 24 or later. Compaction Audit's typecheck still uses npm. From the repository root, run:
 
 ```sh
 npm --prefix plugins/compaction-audit ci
 bun test
 npm --prefix plugins/compaction-audit run typecheck
-bash -n install.sh
+sh -n install.sh
 git diff --check
 ```
 
