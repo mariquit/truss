@@ -30,3 +30,6 @@ pnpm-debug.log*
 build/
 dist/
 coverage/
+
+# Local token database
+.tokensave/
